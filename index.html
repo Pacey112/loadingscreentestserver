@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Loading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Hintergrund Slideshow */
+        .background-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .background-slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: slideshow 20s infinite;
+        }
+
+        .background-slideshow img:nth-child(1) { animation-delay: 0s; }
+        .background-slideshow img:nth-child(2) { animation-delay: 5s; }
+        .background-slideshow img:nth-child(3) { animation-delay: 10s; }
+        .background-slideshow img:nth-child(4) { animation-delay: 15s; }
+
+        @keyframes slideshow {
+            0%, 25% { opacity: 1; }
+            30%, 100% { opacity: 0; }
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 2;
+        }
+
+        /* Content Container */
+        .content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Logo/Titel */
+        .server-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+        }
+
+        .server-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+        }
+
+        /* Loading Bar Container */
+        .loading-container {
+            width: 600px;
+            max-width: 90%;
+            margin-top: 30px;
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .loading-bar-bg {
+            width: 100%;
+            height: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .loading-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099ff);
+            border-radius: 15px;
+            width: 0%;
+            animation: loading 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(0,212,255,0.8);
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        .loading-percentage {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* Info Box */
+        .info-box {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            background: rgba(0,0,0,0.7);
+            padding: 20px 30px;
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .info-box h3 {
+            margin-bottom: 10px;
+            color: #00d4ff;
+            font-size: 1.3rem;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Rules Box */
+        .rules-box {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            background: rgba(0,0,0,0.7);
+            padding: 20px 30px;
+            border-radius: 10px;
+            border-right: 4px solid #00d4ff;
+            max-width: 400px;
+        }
+
+        .rules-box h3 {
+            margin-bottom: 10px;
+            color: #00d4ff;
+            font-size: 1.3rem;
+        }
+
+        .rules-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rules-box li {
+            margin: 8px 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .rules-box li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+        }
+
+        @media (max-width: 1024px) {
+            .info-box, .rules-box {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                margin: 20px;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hintergrund Slideshow -->
+    <div class="background-slideshow">
+        <img src="images/bg1.jpg" alt="Background 1">
+        <img src="images/bg2.jpg" alt="Background 2">
+        <img src="images/bg3.jpg" alt="Background 3">
+        <img src="images/bg4.jpg" alt="Background 4">
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="server-title">3I/ATLAS</div>
+        <div class="server-subtitle">Willkommen auf unserem MilitaryRP Testserver</div>
+
+        <div class="loading-container">
+            <div class="loading-text" id="loadingText">Soldaten Spawnen...</div>
+            <div class="loading-bar-bg">
+                <div class="loading-bar"></div>
+            </div>
+            <div class="loading-percentage" id="percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Server Info -->
+    <div class="info-box">
+        <h3>Server Info</h3>
+        <p><strong>IP:</strong> 151.242.106.72</p>
+        <p><strong>Gamemode:</strong> MilitaryRP</p>
+        <p><strong>Map:</strong> ///</p>
+        <p><strong>Slots:</strong> 0/128</p>
+    </div>
+
+    <!-- Server Rules -->
+    <div class="rules-box">
+        <h3>Server Regeln</h3>
+        <ul>
+            <li>Kein RDM (Random Deathmatch)</li>
+            <li>Respektiere alle Spieler</li>
+            <li>Kein Propspam oder Propblock</li>
+            <li>Folge den Anweisungen der Admins</li>
+            <li>Viel Spaß und Fair Play!</li>
+        </ul>
+    </div>
+
+    <script>
+        // GMod Loading Screen API
+        function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
+            document.querySelector('.info-box p:nth-child(4)').innerHTML = `<strong>Map:</strong> ${mapname}`;
+            document.querySelector('.info-box p:nth-child(3)').innerHTML = `<strong>Gamemode:</strong> ${gamemode}`;
+        }
+
+        function SetStatusChanged(status) {
+            document.getElementById('loadingText').innerText = status;
+        }
+
+        function SetFilesNeeded(needed) {
+            // Optional: Dateien zählen
+        }
+
+        function SetFilesTotal(total) {
+            // Optional: Gesamt Dateien
+        }
+
+        function DownloadingFile(filename) {
+            document.getElementById('loadingText').innerText = `Downloading: ${filename}`;
+        }
+
+        function SetFilesProgress(progress) {
+            const percentage = Math.floor(progress);
+            document.getElementById('percentage').innerText = percentage + '%';
+        }
+
+        // Simuliere Loading für Preview (nur für GitHub)
+        let simulatedProgress = 0;
+        const interval = setInterval(() => {
+            simulatedProgress += Math.random() * 10;
+            if (simulatedProgress >= 100) {
+                simulatedProgress = 100;
+                clearInterval(interval);
+            }
+            document.getElementById('percentage').innerText = Math.floor(simulatedProgress) + '%';
+        }, 200);
+    </script>
+</body>
+</html>
